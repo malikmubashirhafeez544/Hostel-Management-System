@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hostel C Pak Austria — Student Allocation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-building-columns"></i></div>
+      <div class="brand-text"><span class="brand-name">Hostel C Pak Austria</span><span class="brand-sub">Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN MENU</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="rooms.html" class="nav-item"><i class="fas fa-door-open"></i><span>Room Management</span></a>
+      <a href="allocation.html" class="nav-item active"><i class="fas fa-user-plus"></i><span>Student Allocation</span><div class="nav-indicator"></div></a>
+      <a href="checkout.html" class="nav-item"><i class="fas fa-right-from-bracket"></i><span>Checkout / Vacate</span></a>
+      <div class="nav-section-label mt-3">REPORTS</div>
+      <a href="#" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-file-lines"></i><span>Reports</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-bell"></i><span>Notifications</span><span class="badge-pill">3</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">AK</div>
+        <div class="user-details"><span class="user-name">Admin Paf-iast</Paf-iast></span><span class="user-role">Admin</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="page-breadcrumb">
+          <span class="breadcrumb-home"><i class="fas fa-house"></i></span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Student Allocation</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="Search students..."/></div>
+        <button class="topbar-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      </div>
+    </div>
+ 
+    <div class="content-area">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Student Allocation</h1>
+          <p class="page-subtitle">Assign students to available rooms</p>
+        </div>
+      </div>
+ 
+      <div class="row g-4">
+        <!-- Allocation Form -->
+        <div class="col-xl-5">
+          <div class="card-panel animate-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title"><i class="fas fa-user-plus me-2 text-primary"></i>New Allocation</h3>
+                <p class="panel-subtitle">Fill in student and room details</p>
+              </div>
+            </div>
+ 
+            <form id="allocationForm" novalidate>
+              <!-- Progress Steps -->
+              <div class="form-steps mb-4">
+                <div class="form-step active" id="step1dot"><div class="step-num">1</div><div class="step-label">Student Info</div></div>
+                <div class="step-line"></div>
+                <div class="form-step" id="step2dot"><div class="step-num">2</div><div class="step-label">Room Select</div></div>
+                <div class="step-line"></div>
+                <div class="form-step" id="step3dot"><div class="step-num">3</div><div class="step-label">Confirm</div></div>
+              </div>
+ 
+              <!-- Step 1 -->
+              <div id="formStep1">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label-custom">Full Name <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-user"></i>
+                      <input type="text" id="studentName" class="form-control form-control-custom" placeholder="e.g. Ahmad Saeed" required/>
+                    </div>
+                    <div class="invalid-msg" id="nameErr">Please enter student's full name.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Student ID <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-id-badge"></i>
+                      <input type="text" id="studentId" class="form-control form-control-custom" placeholder="STU-2025-XXX" required/>
+                    </div>
+                    <div class="invalid-msg" id="idErr">Student ID is required.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">CNIC / B-Form <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-address-card"></i>
+                      <input type="text" id="cnic" class="form-control form-control-custom" placeholder="XXXXX-XXXXXXX-X" required/>
+                    </div>
+                    <div class="invalid-msg" id="cnicErr">Enter valid CNIC.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Contact Number <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-phone"></i>
+                      <input type="tel" id="phone" class="form-control form-control-custom" placeholder="03XX-XXXXXXX" required/>
+                    </div>
+                    <div class="invalid-msg" id="phoneErr">Enter valid phone number.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Email Address</label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-envelope"></i>
+                      <input type="email" id="email" class="form-control form-control-custom" placeholder="student@uni.edu.pk"/>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Department <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-graduation-cap"></i>
+                      <select id="dept" class="form-select form-control-custom" required>
+                        <option value="">Select dept.</option>
+                        <option>Computer Science</option>
+                        <option>Electrical Engineering</option>
+                        <option>Business Administration</option>
+                        <option>Civil Engineering</option>
+                        <option>Mathematics</option>
+                      </select>
+                    </div>
+                    <div class="invalid-msg" id="deptErr">Select a department.</div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Semester</label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-book"></i>
+                      <select class="form-select form-control-custom">
+                        <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
+                        <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-12 mt-2">
+                    <button type="button" class="btn btn-primary w-100" onclick="goStep(2)">
+                      Continue to Room Selection <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+ 
+              <!-- Step 2 -->
+              <div id="formStep2" style="display:none">
+                <div class="row g-3">
+                  <div class="col-6">
+                    <label class="form-label-custom">Preferred Floor</label>
+                    <select id="prefFloor" class="form-select form-control-custom" onchange="updateAvailableRooms()">
+                      <option value="">Any Floor</option>
+                      <option>Ground</option><option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option><option>4th Floor</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Room Type</label>
+                    <select id="prefType" class="form-select form-control-custom" onchange="updateAvailableRooms()">
+                      <option value="">Any Type</option>
+                      <option>Single</option><option>Double</option><option>Triple</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label-custom">Select Room <span class="text-danger">*</span></label>
+                    <select id="roomSelect" class="form-select form-control-custom" size="5" required>
+                      <option value="101-A">101-A — Ground — Double — PKR 15,000</option>
+                      <option value="102-B">102-B — Ground — Single — PKR 12,000</option>
+                      <option value="205-A">205-A — 2nd Floor — Double — PKR 15,000</option>
+                      <option value="312-C">312-C — 3rd Floor — Triple — PKR 18,000</option>
+                      <option value="410-B">410-B — 4th Floor — Single — PKR 12,000</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Check-in Date <span class="text-danger">*</span></label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-calendar"></i>
+                      <input type="date" id="checkinDate" class="form-control form-control-custom" required/>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label-custom">Duration (Months)</label>
+                    <div class="input-group-custom">
+                      <i class="fas fa-clock"></i>
+                      <select class="form-select form-control-custom">
+                        <option>1</option><option>3</option><option selected>6</option><option>12</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-12 mt-2 d-flex gap-2">
+                    <button type="button" class="btn btn-light flex-fill" onclick="goStep(1)"><i class="fas fa-arrow-left me-2"></i>Back</button>
+                    <button type="button" class="btn btn-primary flex-fill" onclick="goStep(3)">Review <i class="fas fa-arrow-right ms-2"></i></button>
+                  </div>
+                </div>
+              </div>
+ 
+              <!-- Step 3 -->
+              <div id="formStep3" style="display:none">
+                <div class="confirm-box">
+                  <div class="confirm-title"><i class="fas fa-clipboard-check"></i> Allocation Summary</div>
+                  <div class="confirm-row"><span>Student Name</span><strong id="c_name">—</strong></div>
+                  <div class="confirm-row"><span>Student ID</span><strong id="c_id">—</strong></div>
+                  <div class="confirm-row"><span>Department</span><strong id="c_dept">—</strong></div>
+                  <div class="confirm-row"><span>Assigned Room</span><strong id="c_room">—</strong></div>
+                  <div class="confirm-row"><span>Check-in Date</span><strong id="c_date">—</strong></div>
+                </div>
+                <div class="col-12 mt-3 d-flex gap-2">
+                  <button type="button" class="btn btn-light flex-fill" onclick="goStep(2)"><i class="fas fa-arrow-left me-2"></i>Back</button>
+                  <button type="button" class="btn btn-success flex-fill" onclick="submitAllocation()">
+                    <i class="fas fa-check me-2"></i>Confirm Allocation
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+ 
+        <!-- Allocation Table -->
+        <div class="col-xl-7">
+          <div class="card-panel animate-card" style="animation-delay:.1s">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Current Allocations</h3>
+                <p class="panel-subtitle">All active student-room assignments</p>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download me-1"></i>Export</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="allocTable">
+                <thead>
+                  <tr><th>Student</th><th>Room</th><th>Dept.</th><th>Check-in</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="allocBody">
+                  <tr><td><div class="student-cell"><div class="student-avatar">AS</div><div><div class="student-name">Ahmad Saeed</div><div class="student-id">STU-2024-001</div></div></div></td><td><span class="room-badge">101-A</span></td><td>CS</td><td>Apr 15, 2025</td><td><span class="status-badge active">Active</span></td><td><button class="btn-icon-sm" onclick="showToast('Action performed','success')"><i class="fas fa-ellipsis-h"></i></button></td></tr>
+                  <tr><td><div class="student-cell"><div class="student-avatar" style="background:#10b981">MK</div><div><div class="student-name">Muhammad Kamran</div><div class="student-id">STU-2024-002</div></div></div></td><td><span class="room-badge">204-B</span></td><td>EE</td><td>Apr 16, 2025</td><td><span class="status-badge active">Active</span></td><td><button class="btn-icon-sm"><i class="fas fa-ellipsis-h"></i></button></td></tr>
+                  <tr><td><div class="student-cell"><div class="student-avatar" style="background:#8b5cf6">FA</div><div><div class="student-name">Fatima Ahmed</div><div class="student-id">STU-2024-003</div></div></div></td><td><span class="room-badge">310-C</span></td><td>BBA</td><td>Apr 17, 2025</td><td><span class="status-badge pending">Pending</span></td><td><button class="btn-icon-sm"><i class="fas fa-ellipsis-h"></i></button></td></tr>
+                  <tr><td><div class="student-cell"><div class="student-avatar" style="background:#f59e0b">ZH</div><div><div class="student-name">Zara Hassan</div><div class="student-id">STU-2024-004</div></div></div></td><td><span class="room-badge">118-A</span></td><td>Math</td><td>Apr 18, 2025</td><td><span class="status-badge active">Active</span></td><td><button class="btn-icon-sm"><i class="fas fa-ellipsis-h"></i></button></td></tr>
+                  <tr><td><div class="student-cell"><div class="student-avatar" style="background:#3b82f6">RQ</div><div><div class="student-name">Raza Qureshi</div><div class="student-id">STU-2024-005</div></div></div></td><td><span class="room-badge">222-B</span></td><td>CE</td><td>Apr 19, 2025</td><td><span class="status-badge active">Active</span></td><td><button class="btn-icon-sm"><i class="fas fa-ellipsis-h"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content modal-custom text-center p-4">
+        <div class="success-anim"><i class="fas fa-circle-check"></i></div>
+        <h5 class="mt-3 fw-700">Allocation Successful!</h5>
+        <p class="text-muted small">Room has been assigned to the student.</p>
+        <button class="btn btn-primary w-100 mt-2" data-bs-dismiss="modal" onclick="resetForm()">Done</button>
+      </div>
+    </div>
+  </div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Set default date
+    document.getElementById('checkinDate').valueAsDate = new Date();
+ 
+    function goStep(n) {
+      if(n===2) {
+        const name = document.getElementById('studentName').value.trim();
+        const sid = document.getElementById('studentId').value.trim();
+        const dept = document.getElementById('dept').value;
+        let valid = true;
+        if(!name){document.getElementById('nameErr').style.display='block';document.getElementById('studentName').classList.add('is-invalid');valid=false;}else{document.getElementById('nameErr').style.display='none';document.getElementById('studentName').classList.remove('is-invalid');}
+        if(!sid){document.getElementById('idErr').style.display='block';document.getElementById('studentId').classList.add('is-invalid');valid=false;}else{document.getElementById('idErr').style.display='none';document.getElementById('studentId').classList.remove('is-invalid');}
+        if(!dept){document.getElementById('deptErr').style.display='block';document.getElementById('dept').classList.add('is-invalid');valid=false;}else{document.getElementById('deptErr').style.display='none';document.getElementById('dept').classList.remove('is-invalid');}
+        if(!valid) return;
+      }
+      if(n===3){
+        document.getElementById('c_name').textContent = document.getElementById('studentName').value;
+        document.getElementById('c_id').textContent = document.getElementById('studentId').value;
+        document.getElementById('c_dept').textContent = document.getElementById('dept').value;
+        const rs = document.getElementById('roomSelect');
+        document.getElementById('c_room').textContent = rs.options[rs.selectedIndex]?.text || '—';
+        document.getElementById('c_date').textContent = document.getElementById('checkinDate').value;
+      }
+      [1,2,3].forEach(i=>{
+        document.getElementById(`formStep${i}`).style.display = i===n?'block':'none';
+        const dot = document.getElementById(`step${i}dot`);
+        dot.classList.toggle('active',i<=n);
+        dot.classList.toggle('done',i<n);
+      });
+    }
+ 
+    function submitAllocation() {
+      const name = document.getElementById('studentName').value;
+      const sid = document.getElementById('studentId').value;
+      const dept = document.getElementById('dept').value;
+      const rs = document.getElementById('roomSelect');
+      const room = rs.options[rs.selectedIndex]?.value || '???';
+      const date = document.getElementById('checkinDate').value;
+      // Add to table
+      const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      const colors = ['#3b82f6','#10b981','#8b5cf6','#f59e0b','#ef4444'];
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const row = `<tr><td><div class="student-cell"><div class="student-avatar" style="background:${color}">${initials}</div><div><div class="student-name">${name}</div><div class="student-id">${sid}</div></div></div></td><td><span class="room-badge">${room}</span></td><td>${dept.split(' ').map(w=>w[0]).join('')}</td><td>${date}</td><td><span class="status-badge pending">Pending</span></td><td><button class="btn-icon-sm"><i class="fas fa-ellipsis-h"></i></button></td></tr>`;
+      document.getElementById('allocBody').insertAdjacentHTML('afterbegin',row);
+      new bootstrap.Modal(document.getElementById('successModal')).show();
+    }
+ 
+    function resetForm() {
+      document.getElementById('allocationForm').reset();
+      goStep(1);
+    }
+  </script>
+</body>
+</html>

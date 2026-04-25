@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hostel C Pak Austria — Checkout / Vacate</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-building-columns"></i></div>
+      <div class="brand-text"><span class="brand-name">Hostel C Pak Austria</span><span class="brand-sub">Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">MAIN MENU</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="rooms.html" class="nav-item"><i class="fas fa-door-open"></i><span>Room Management</span></a>
+      <a href="allocation.html" class="nav-item"><i class="fas fa-user-plus"></i><span>Student Allocation</span></a>
+      <a href="checkout.html" class="nav-item active"><i class="fas fa-right-from-bracket"></i><span>Checkout / Vacate</span><div class="nav-indicator"></div></a>
+      <div class="nav-section-label mt-3">REPORTS</div>
+      <a href="#" class="nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-file-lines"></i><span>Reports</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-bell"></i><span>Notifications</span><span class="badge-pill">3</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">AK</div>
+        <div class="user-details"><span class="user-name">Admin <Paf-iast></Paf-iast></span><span class="user-role">Admin</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="page-breadcrumb">
+          <span class="breadcrumb-home"><i class="fas fa-house"></i></span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Checkout / Vacate</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box"><i class="fas fa-magnifying-glass"></i><input type="text" placeholder="Search by ID or name..."/></div>
+        <button class="topbar-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      </div>
+    </div>
+ 
+    <div class="content-area">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Checkout / Vacate</h1>
+          <p class="page-subtitle">Process student room vacate and clearance</p>
+        </div>
+      </div>
+ 
+      <!-- Mini stat strip -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+          <div class="mini-stat animate-card" style="animation-delay:.05s">
+            <div class="mini-icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-clock"></i></div>
+            <div><div class="mini-val">8</div><div class="mini-lbl">Pending Requests</div></div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="mini-stat animate-card" style="animation-delay:.1s">
+            <div class="mini-icon" style="background:#dcfce7;color:#16a34a"><i class="fas fa-circle-check"></i></div>
+            <div><div class="mini-val">42</div><div class="mini-lbl">Processed This Month</div></div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="mini-stat animate-card" style="animation-delay:.15s">
+            <div class="mini-icon" style="background:#dbeafe;color:#2563eb"><i class="fas fa-calendar-check"></i></div>
+            <div><div class="mini-val">5</div><div class="mini-lbl">Scheduled Today</div></div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="mini-stat animate-card" style="animation-delay:.2s">
+            <div class="mini-icon" style="background:#fce7f3;color:#db2777"><i class="fas fa-triangle-exclamation"></i></div>
+            <div><div class="mini-val">2</div><div class="mini-lbl">Overdue Checkouts</div></div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="row g-4">
+        <!-- Checkout Form -->
+        <div class="col-xl-5">
+          <div class="card-panel animate-card" style="animation-delay:.25s">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title"><i class="fas fa-right-from-bracket me-2" style="color:#ef4444"></i>Process Checkout</h3>
+                <p class="panel-subtitle">Complete vacate and room clearance</p>
+              </div>
+            </div>
+ 
+            <div class="row g-3">
+              <!-- Lookup -->
+              <div class="col-12">
+                <label class="form-label-custom">Student ID / Name <span class="text-danger">*</span></label>
+                <div class="input-group-custom lookup-group">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="lookupInput" class="form-control form-control-custom" placeholder="Enter student ID or name" oninput="lookupStudent()"/>
+                  <button class="lookup-btn" onclick="loadStudentInfo()"><i class="fas fa-magnifying-glass"></i> Find</button>
+                </div>
+              </div>
+ 
+              <!-- Student Preview Card -->
+              <div class="col-12" id="studentPreview" style="display:none">
+                <div class="student-preview-card">
+                  <div class="spv-avatar" id="spv_av">AS</div>
+                  <div class="spv-info">
+                    <div class="spv-name" id="spv_name">Mubashir</div>
+                    <div class="spv-meta"><i class="fas fa-door-open"></i><span id="spv_room">Room 101-A</span></div>
+                    <div class="spv-meta"><i class="fas fa-calendar"></i><span id="spv_checkin">Since Apr 15, 2025</span></div>
+                  </div>
+                  <span class="status-badge active ms-auto">Active</span>
+                </div>
+              </div>
+ 
+              <div class="col-6">
+                <label class="form-label-custom">Checkout Date <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="fas fa-calendar-xmark"></i>
+                  <input type="date" id="checkoutDate" class="form-control form-control-custom"/>
+                </div>
+              </div>
+              <div class="col-6">
+                <label class="form-label-custom">Reason</label>
+                <select class="form-select form-control-custom">
+                  <option>Semester End</option>
+                  <option>Personal Reasons</option>
+                  <option>Transfer</option>
+                  <option>Disciplinary</option>
+                  <option>Graduation</option>
+                </select>
+              </div>
+ 
+              <!-- Clearance Checklist -->
+              <div class="col-12">
+                <label class="form-label-custom">Clearance Checklist</label>
+                <div class="checklist">
+                  <label class="check-item"><input type="checkbox" id="chk1"/><span class="check-box"><i class="fas fa-check"></i></span>Room keys returned</label>
+                  <label class="check-item"><input type="checkbox" id="chk2"/><span class="check-box"><i class="fas fa-check"></i></span>All dues cleared</label>
+                  <label class="check-item"><input type="checkbox" id="chk3"/><span class="check-box"><i class="fas fa-check"></i></span>Room inspection done</label>
+                  <label class="check-item"><input type="checkbox" id="chk4"/><span class="check-box"><i class="fas fa-check"></i></span>No damage reported</label>
+                  <label class="check-item"><input type="checkbox" id="chk5"/><span class="check-box"><i class="fas fa-check"></i></span>ID card returned</label>
+                </div>
+              </div>
+ 
+              <div class="col-12">
+                <label class="form-label-custom">Remarks</label>
+                <textarea class="form-control form-control-custom" rows="3" placeholder="Add any notes or remarks..."></textarea>
+              </div>
+ 
+              <div class="col-12 mt-2 d-flex gap-2">
+                <button class="btn btn-light flex-fill" onclick="loadStudentInfo()"><i class="fas fa-search me-1"></i>Load Student</button>
+                <button class="btn btn-danger flex-fill" onclick="processCheckout()">
+                  <i class="fas fa-right-from-bracket me-1"></i>Process Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Checkout History -->
+        <div class="col-xl-7">
+          <div class="card-panel animate-card" style="animation-delay:.3s">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Checkout History</h3>
+                <p class="panel-subtitle">Recent and pending checkout requests</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="filter-pill active" onclick="filterCheckout('all',this)">All</button>
+                <button class="filter-pill" onclick="filterCheckout('pending',this)">Pending</button>
+                <button class="filter-pill" onclick="filterCheckout('completed',this)">Done</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Student</th><th>Room</th><th>Checkout Date</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="checkoutBody">
+                  <tr data-status="pending"><td><div class="student-cell"><div class="student-avatar" style="background:#ef4444">UI</div><div><div class="student-name">Usman Iqbal</div><div class="student-id">STU-2024-005</div></div></div></td><td><span class="room-badge">215-B</span></td><td>Apr 20, 2025</td><td>Semester End</td><td><span class="status-badge pending">Pending</span></td><td><button class="btn btn-xs btn-success me-1" onclick="approveCheckout(this)">Approve</button><button class="btn btn-xs btn-outline-danger">Deny</button></td></tr>
+                  <tr data-status="completed"><td><div class="student-cell"><div class="student-avatar" style="background:#6366f1">NB</div><div><div class="student-name">Nadia Baig</div><div class="student-id">STU-2024-010</div></div></div></td><td><span class="room-badge">108-A</span></td><td>Apr 18, 2025</td><td>Graduation</td><td><span class="status-badge active">Completed</span></td><td><button class="btn btn-xs btn-outline-secondary">Receipt</button></td></tr>
+                  <tr data-status="completed"><td><div class="student-cell"><div class="student-avatar" style="background:#10b981">HR</div><div><div class="student-name">Hamza Raza</div><div class="student-id">STU-2024-011</div></div></div></td><td><span class="room-badge">322-C</span></td><td>Apr 15, 2025</td><td>Transfer</td><td><span class="status-badge active">Completed</span></td><td><button class="btn btn-xs btn-outline-secondary">Receipt</button></td></tr>
+                  <tr data-status="pending"><td><div class="student-cell"><div class="student-avatar" style="background:#f59e0b">SA</div><div><div class="student-name">Sara Ali</div><div class="student-id">STU-2024-019</div></div></div></td><td><span class="room-badge">412-B</span></td><td>Apr 22, 2025</td><td>Personal</td><td><span class="status-badge pending">Pending</span></td><td><button class="btn btn-xs btn-success me-1" onclick="approveCheckout(this)">Approve</button><button class="btn btn-xs btn-outline-danger">Deny</button></td></tr>
+                  <tr data-status="overdue"><td><div class="student-cell"><div class="student-avatar" style="background:#dc2626">KM</div><div><div class="student-name">Kashif Mehmood</div><div class="student-id">STU-2024-031</div></div></div></td><td><span class="room-badge">119-A</span></td><td>Apr 10, 2025</td><td>Personal</td><td><span class="status-badge checkout">Overdue</span></td><td><button class="btn btn-xs btn-warning">Follow Up</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Receipt Modal -->
+  <div class="modal fade" id="receiptModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-custom p-4">
+        <div class="receipt-header">
+          <div class="receipt-logo"><i class="fas fa-building-columns"></i> Hostel C Pak Austria</div>
+          <div class="receipt-title">CHECKOUT RECEIPT</div>
+          <div class="receipt-num">#CHK-2025-0001</div>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-body">
+          <div class="receipt-row"><span>Student Name</span><span id="r_name">Mubashir</span></div>
+          <div class="receipt-row"><span>Student ID</span><span id="r_id">STU-2024-001</span></div>
+          <div class="receipt-row"><span>Room</span><span id="r_room">101-A</span></div>
+          <div class="receipt-row"><span>Checkout Date</span><span id="r_date">Apr 20, 2025</span></div>
+          <div class="receipt-row"><span>Clearance</span><span style="color:#10b981;font-weight:600"><i class="fas fa-check-circle me-1"></i>Cleared</span></div>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="text-center mt-3">
+          <div class="receipt-stamp">✓ PROCESSED</div>
+          <p class="text-muted small mt-2">Thank you for staying with us!</p>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-light flex-fill" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary flex-fill" onclick="showToast('Receipt downloaded!','success')"><i class="fas fa-download me-1"></i>Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('checkoutDate').valueAsDate = new Date();
+    const students = [
+      {id:'STU-2024-001',name:'Ahmad Saeed',room:'101-A',checkin:'Apr 15, 2025',av:'AS',color:'#3b82f6'},
+      {id:'STU-2024-002',name:'Muhammad Kamran',room:'204-B',checkin:'Apr 16, 2025',av:'MK',color:'#10b981'},
+      {id:'STU-2024-003',name:'Fatima Ahmed',room:'310-C',checkin:'Apr 17, 2025',av:'FA',color:'#8b5cf6'},
+      {id:'STU-2024-004',name:'Zara Hassan',room:'118-A',checkin:'Apr 18, 2025',av:'ZH',color:'#f59e0b'},
+    ];
+ 
+    function loadStudentInfo() {
+      const val = document.getElementById('lookupInput').value.toLowerCase();
+      const s = students.find(s=>s.name.toLowerCase().includes(val)||s.id.toLowerCase().includes(val)) || students[0];
+      document.getElementById('studentPreview').style.display = 'block';
+      document.getElementById('spv_av').textContent = s.av;
+      document.getElementById('spv_av').style.background = s.color;
+      document.getElementById('spv_name').textContent = s.name;
+      document.getElementById('spv_room').textContent = 'Room ' + s.room;
+      document.getElementById('spv_checkin').textContent = 'Since ' + s.checkin;
+    }
+ 
+    function filterCheckout(type, el) {
+      document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('#checkoutBody tr').forEach(r=>{
+        r.style.display = type==='all' || r.dataset.status===type ? '' : 'none';
+      });
+    }
+ 
+    function approveCheckout(btn) {
+      const row = btn.closest('tr');
+      row.querySelector('.status-badge').className = 'status-badge active';
+      row.querySelector('.status-badge').textContent = 'Completed';
+      row.dataset.status = 'completed';
+      btn.parentElement.innerHTML = '<button class="btn btn-xs btn-outline-secondary" onclick="showReceipt(this)">Receipt</button>';
+      showToast('Checkout approved successfully!','success');
+    }
+ 
+    function showReceipt(btn) {
+      const row = btn.closest('tr');
+      const cells = row.cells;
+      document.getElementById('r_name').textContent = row.querySelector('.student-name').textContent;
+      document.getElementById('r_id').textContent = row.querySelector('.student-id').textContent;
+      document.getElementById('r_room').textContent = row.querySelector('.room-badge').textContent;
+      document.getElementById('r_date').textContent = cells[2].textContent;
+      new bootstrap.Modal(document.getElementById('receiptModal')).show();
+    }
+ 
+    function processCheckout() {
+      const preview = document.getElementById('studentPreview');
+      if(preview.style.display==='none'){showToast('Please load a student first.','error');return;}
+      const checked = document.querySelectorAll('.check-item input:checked').length;
+      if(checked < 3){showToast('Please complete at least 3 checklist items.','error');return;}
+      document.getElementById('r_name').textContent = document.getElementById('spv_name').textContent;
+      document.getElementById('r_room').textContent = document.getElementById('spv_room').textContent;
+      document.getElementById('r_date').textContent = document.getElementById('checkoutDate').value;
+      new bootstrap.Modal(document.getElementById('receiptModal')).show();
+    }
+  </script>
+</body>
+</html>
